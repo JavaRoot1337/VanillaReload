@@ -1,404 +1,424 @@
-const ICONS = {
-  spyglass: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="10" width="3" height="3" fill="#a86d3b"/><rect x="5" y="8" width="3" height="3" fill="#c98d57"/><rect x="7" y="6" width="3" height="3" fill="#e6b450"/><rect x="9" y="3" width="4" height="4" fill="#69c8e0"/><rect x="10" y="4" width="2" height="2" fill="#dff8ff"/></svg>`,
-  goat_horn: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="10" width="3" height="3" fill="#dfd4bf"/><rect x="5" y="9" width="3" height="3" fill="#c6b89e"/><rect x="7" y="7" width="3" height="3" fill="#a9997c"/><rect x="9" y="5" width="3" height="3" fill="#8d7d63"/><rect x="11" y="3" width="2" height="3" fill="#6e604b"/><rect x="3" y="11" width="1" height="2" fill="#4f4334"/></svg>`,
-  brush: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="10" y="2" width="3" height="3" fill="#b8763e"/><rect x="8" y="4" width="3" height="3" fill="#c98d57"/><rect x="6" y="6" width="3" height="3" fill="#e6b450"/><rect x="4" y="8" width="4" height="4" fill="#69c8e0"/><rect x="2" y="10" width="4" height="4" fill="#d9cbb0"/></svg>`,
-  sniffer: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="4" width="8" height="9" fill="#3a7d5c"/><rect x="5" y="3" width="6" height="1" fill="#52a535"/><rect x="5" y="5" width="2" height="2" fill="#b04a3d"/><rect x="9" y="7" width="2" height="2" fill="#b04a3d"/><rect x="6" y="10" width="2" height="2" fill="#62bd43"/></svg>`,
-  copper_tech: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="4" fill="#d97b43"/><rect x="7" y="6" width="2" height="8" fill="#c96b34"/><rect x="6" y="12" width="4" height="2" fill="#9c4f24"/><rect x="4" y="3" width="1" height="2" fill="#69c8e0"/><rect x="11" y="4" width="1" height="2" fill="#69c8e0"/></svg>`,
-  campfire: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="11" width="10" height="2" fill="#6f4a2b"/><rect x="4" y="10" width="8" height="1" fill="#8d603a"/><rect x="5" y="6" width="6" height="4" fill="#e67e22"/><rect x="6" y="4" width="4" height="5" fill="#e6b450"/><rect x="7" y="6" width="2" height="3" fill="#fff2b2"/></svg>`,
-  bells_amethyst: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="2" fill="#8d7d63"/><rect x="4" y="4" width="8" height="6" fill="#e6b450"/><rect x="3" y="10" width="10" height="2" fill="#c9932c"/><rect x="7" y="12" width="2" height="2" fill="#9c6c19"/><rect x="5" y="5" width="2" height="4" fill="#fff0b3"/></svg>`,
-  decor: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#7a5230"/><rect x="4" y="4" width="8" height="8" fill="#c99d66"/><rect x="6" y="6" width="4" height="4" fill="#69c8e0"/><rect x="2" y="2" width="2" height="2" fill="#e6b450"/><rect x="12" y="12" width="2" height="2" fill="#e6b450"/></svg>`,
-  companions: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="3" width="3" height="2" fill="#c98d57"/><rect x="9" y="3" width="3" height="2" fill="#c98d57"/><rect x="3" y="5" width="10" height="2" fill="#c98d57"/><rect x="4" y="7" width="8" height="4" fill="#a86d3b"/><rect x="6" y="11" width="4" height="2" fill="#a86d3b"/></svg>`,
-  forgotten_mobs: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="2" width="4" height="5" fill="#d9c6a5"/><rect x="5" y="7" width="6" height="4" fill="#c2ab84"/><rect x="4" y="11" width="8" height="2" fill="#a8916b"/><rect x="7" y="4" width="2" height="2" fill="#52a535"/></svg>`,
-  ocean: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="5" y="3" width="6" height="2" fill="#dfd4bf"/><rect x="3" y="5" width="10" height="5" fill="#c9b69a"/><rect x="4" y="10" width="8" height="3" fill="#b39b78"/><rect x="6" y="6" width="4" height="3" fill="#2c7fa3"/><rect x="7" y="7" width="2" height="1" fill="#69c8e0"/></svg>`,
-  codex: `<svg viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="12" fill="#52a535"/><rect x="4" y="3" width="8" height="10" fill="#3a7d25"/><rect x="5" y="4" width="6" height="8" fill="#efe6d2"/><rect x="6" y="6" width="4" height="1" fill="#7a5230"/><rect x="6" y="8" width="4" height="1" fill="#7a5230"/></svg>`
-};
+const TEX = (name) => `assets/tex/${name}.png`;
 
 const MODULES = [
   {
     id: "spyglass",
+    short: "Труба",
     title: "Подзорная труба",
+    icon: "spyglass",
     category: "scout",
-    summary: "Обычная труба превращается в сканер мобов, инструмент меток для друзей и эхо-радар.",
+    summary: "Обычная труба превращается в сканер мобов, 3D-метку для друзей и эхо-радар через стену.",
     mechanics: [
       {
         title: "Сканер цели",
         trigger: "Зажать ПКМ с трубой и навести",
-        text: "Пока смотришь в трубу на моба или игрока, снизу экрана появляется полоска HP и расстояние. Для лошадей, ослов и мулов видны скорость (м/с) и высота прыжка в блоках. Для жителей - профессия и уровень.",
-        facts: ["дистанция: 48 бл.", "actionbar"]
+        text: "Показывает полоску HP и дистанцию в actionbar. Для лошадей, ослов и мулов выводит скорость (м/с) и высоту прыжка. Для жителей - профессию и уровень.",
+        recipe: ["spyglass", "+", "ender_eye", "→", "HP / статы"],
+        facts: ["48 бл.", "без спама"]
       },
       {
         title: "3D-пинг для тимы",
         trigger: "Shift + ЛКМ или ЛКМ в прицеле",
-        text: "Над мобом или блоком всплывает светящаяся метка с названием и дистанцией, а сама цель подсвечивается контуром. Видно всем союзникам в радиусе 64 блоков (отключается в /vr settings).",
-        facts: ["радиус: 64 бл.", "8 сек", "КД: 5 с"]
+        text: "Ставит светящуюся метку над мобом или блоком и подсвечивает цель контуром. Видят все игроки в радиусе 64 блоков (отключается в /vr settings).",
+        recipe: ["spyglass", "→", "Метка 8с"],
+        facts: ["64 бл.", "КД 5 с"]
       },
       {
         title: "Эхо-сканер",
         trigger: "Echo Shard в левой руке + ЛКМ",
-        text: "Тратит 1 осколок эха, пускает вперёд луч частиц и подсвечивает врагов в конусе перед тобой. Заодно подскажет, если за стеной прямо по курсу есть сундук, алмазы, древние обломки или спавнер.",
-        facts: ["дальность: 28 бл.", "КД: 20 с", "1 осколок"]
+        text: "Тратит 1 осколок эха, подсвечивает врагов в конусе впереди и сообщает, если по курсу есть сундук, алмазная руда, древние обломки или спавнер.",
+        recipe: ["echo_shard", "+", "spyglass", "→", "Радар"],
+        facts: ["28 бл.", "КД 20 с"]
       }
     ]
   },
   {
     id: "goat_horn",
     title: "Козьи рога",
+    short: "Рога",
+    icon: "goat_horn",
     category: "scout",
-    summary: "Каждая из 8 мелодий получила свою способность, кольцо частиц и отдельный кулдаун.",
+    summary: "Все 8 стандартных мелодий козьего рога получили отдельные способности, волну частиц и свой кулдаун.",
     mechanics: [
       {
-        title: "Как выбрать мелодию",
-        trigger: "ПКМ рогом в основной руке",
-        text: "Посмотри название мелодии под именем рога в инвентаре и просто подуй в него. Если способность ещё перезаряжается, в actionbar покажется остаток секунд.",
-        facts: ["8 мелодий", "отдельный КД"]
+        title: "Как использовать",
+        trigger: "ПКМ рогом в руке",
+        text: "Просто посмотри название мелодии под именем рога в инвентаре и подуй в него. Если ещё перезаряжается - actionbar подскажет остаток секунд.",
+        recipe: ["goat_horn", "→", "8 эффектов"],
+        facts: ["свой КД у каждой"]
       }
     ],
-    table: {
-      headers: ["Мелодия", "Способность", "Что происходит в игре", "КД"],
-      rows: [
-        ["Ponder", "Зов стаи", "Телепортирует к тебе твоих волков, кошек и лошадей в радиусе 48 блоков.", "25 с", "#e6b450"],
-        ["Sing", "Гимн бодрости", "Даёт тебе и игрокам рядом (18 бл.) Регенерацию I и Скорость I на 20 с.", "35 с", "#62bd43"],
-        ["Seek", "Эхо охотника", "Подсвечивает контуром всех враждебных мобов в радиусе 40 блоков на 6 с.", "20 с", "#69c8e0"],
-        ["Feel", "Дыхание покоя", "Успокаивает пчёл и пиглинов, ранит фантомов рядом и сбрасывает бессонницу.", "40 с", "#e6b450"],
-        ["Admire", "Маяк сбора", "Запускает столб искр в небо и шлёт игрокам в радиусе 180 бл. стрелку и дистанцию.", "30 с", "#e6b450"],
-        ["Call", "Штормовой рывок", "Скорость II игроку, а верхом - ускорение и Прыгучесть I маунту на 12 с.", "30 с", "#e6b450"],
-        ["Yearn", "Шёпот рудника", "Ищет алмазы, древние обломки или спавнер рядом (12×8×12) и говорит сторону света.", "22 с", "#69c8e0"],
-        ["Dream", "Песнь колыбели", "Сбрасывает таймер бессонницы у всех игроков рядом (18 бл.).", "45 с", "#62bd43"]
-      ]
-    }
+    horns: [
+      { key: "Ponder", name: "Зов стаи", desc: "Подзывает твоих волков, кошек и лошадей в радиусе 48 бл.", cd: "25 с" },
+      { key: "Sing", name: "Гимн бодрости", desc: "Регенерация I и Скорость I игрокам рядом (18 бл.) на 20 с.", cd: "35 с" },
+      { key: "Seek", name: "Эхо охотника", desc: "Подсвечивает враждебных мобов в радиусе 40 бл. на 6 с.", cd: "20 с" },
+      { key: "Feel", name: "Дыхание покоя", desc: "Успокаивает пчёл и пиглинов, ранит фантомов, сбрасывает сон.", cd: "40 с" },
+      { key: "Admire", name: "Маяк сбора", desc: "Столб искр в небо и стрелка с дистанцией игрокам в 180 бл.", cd: "30 с" },
+      { key: "Call", name: "Штормовой рывок", desc: "Скорость II игроку и рывок с Прыгучестью I маунту на 12 с.", cd: "30 с" },
+      { key: "Yearn", name: "Шёпот рудника", desc: "Ищет алмазы, древние обломки и спавнер рядом (12×8×12).", cd: "22 с" },
+      { key: "Dream", name: "Песнь колыбели", desc: "Сбрасывает таймер бессонницы всем игрокам рядом (18 бл.).", cd: "45 с" }
+    ]
   },
   {
     id: "brush",
     title: "Кисть и археология",
+    short: "Кисть",
+    icon: "brush",
     category: "world",
-    summary: "Чисти старые кирпичи и выкапывай из них реликвии, а заодно ухаживай за мобами.",
+    summary: "Чистка треснувших и замшелых кирпичей с наградами и заботливый уход за животными.",
     mechanics: [
       {
         title: "Реставрация блоков",
         trigger: "3 раза ПКМ кистью по блоку",
-        text: "Работает на треснувших каменных, сланцевых, незерских и чернокаменных кирпичах, замшелом булыжнике, замшелых и саманных кирпичах. После 3 махов блок становится целым и может дать лут: изумруд, аметист, медь, осколок эха, алмаз или редкий древний обломок в Незере.",
-        facts: ["3 взмаха", "шанс: 35%"]
-      },
-      {
-        title: "Анти-абуз трекер",
-        trigger: "Работает сам",
-        text: "Блоки, которые поставил игрок, пишутся в базу. Почистить их обратно в красивый вид можно, но халявный лут с них не выпадет.",
-        facts: ["SQLite-трекер"]
+        text: "Треснувшие каменные, сланцевые, незерские и чернокаменные кирпичи, замшелый булыжник и саман. Становятся целыми и дают шанс выкопать изумруд, алмаз, Echo Shard или древний обломок. Блоки игроков трекаются в SQLite.",
+        recipe: ["cracked_stone_bricks", "+", "brush", "→", "stone_bricks"],
+        facts: ["3 взмаха", "35% лут"]
       },
       {
         title: "Уход за мобами",
-        trigger: "ПКМ кистью по мобу",
-        text: "Сердечки для броненосца, черепахи, пчелы, кошки, овцы и кролика. Злые пчёлы успокаиваются, а с броненосца (15%) и черепахи (8%) можно стряхнуть лишний щиток.",
-        facts: ["КД: 2 с", "мирит пчёл"]
+        trigger: "ПКМ кистью по животному",
+        text: "Гладь броненосца, черепаху, пчелу, кошку, овцу или кролика. Злые пчёлы успокаиваются, а с броненосца (15%) и черепахи (8%) падает щиток.",
+        recipe: ["brush", "+", "armadillo_scute", "→", "turtle_scute"],
+        facts: ["КД 2 с", "мирит пчёл"]
       }
     ]
   },
   {
     id: "sniffer",
     title: "Нюхач-искатель",
+    short: "Нюхач",
+    icon: "sniffer_egg",
     category: "world",
-    summary: "Вместо двух бесполезных семян нюхач выкапывает награды под свой биом.",
+    summary: "Вместо скучных семян нюхач выкапывает награду под биом, а ниже y = 0 может принести Echo Shard.",
     mechanics: [
       {
-        title: "Биомные находки",
-        trigger: "Нюхач копает сам",
-        text: "Пустыня и бедлендс - золото и осколок вазы; джунгли и болота - изумруды, слизь и спороцвет; тайга и снега - аметист, синий лёд и ягоды; лес и луг - соты, светящиеся ягоды и изумруд. Ниже y = 0 есть шанс на Echo Shard или алмаз.",
-        facts: ["замена: 65%", "ниже y=0: 20%"]
+        title: "Биомные реликвии",
+        trigger: "Нюхач копает землю сам",
+        text: "Пустыня и бедлендс - золото и осколок вазы; джунгли и болота - изумруды, слизь и спороцвет; тайга - аметист и синий лёд; лес и луг - соты и ягоды. Ниже y = 0 есть шанс на Echo Shard или алмаз.",
+        recipe: ["sniffer_egg", "→", "echo_shard"],
+        facts: ["замена 65%", "y < 0: 20%"]
       }
     ]
   },
   {
     id: "copper_tech",
-    title: "Медь и громоотводы",
+    title: "Медь и молнии",
+    short: "Медь",
+    icon: "lightning_rod",
     category: "base",
-    summary: "Гроза заряжает громоотводы, а медная лампа рядом с аметистом отгоняет фантомов.",
+    summary: "Гроза заряжает громоотводы, а горящая медная лампа рядом с аметистом отгоняет фантомов.",
     mechanics: [
       {
         title: "Заряд молнии и урожай",
         trigger: "Молния бьёт в громоотвод",
-        text: "Держит заряд 3 минуты и сыплет искрами. Если рядом (до 4 бл.) стоит любой блок аметиста, молния сразу подращивает посевы в радиусе 8 блоков.",
-        facts: ["заряд: 180 с", "рост: 8 бл."]
+        text: "Держит заряд 3 минуты и сыплет искрами. Если рядом (до 4 бл.) есть любой аметистовый блок, молния подращивает посевы в радиусе 8 блоков.",
+        recipe: ["lightning_rod", "+", "amethyst_block", "→", "Рост 8бл"],
+        facts: ["180 с заряд"]
       },
       {
         title: "Разряд медным слитком",
         trigger: "ПКМ медью по заряду",
-        text: "Забирает заряд и 1 медный слиток, выкидывает 2 пузырька опыта и даёт Скорость I на 15 секунд.",
-        facts: ["1 слиток", "2 XP-бутылки"]
+        text: "Тратит заряд и 1 слиток меди, выдаёт 2 пузырька опыта и Скорость I на 15 секунд.",
+        recipe: ["copper_ingot", "+", "lightning_rod", "→", "experience_bottle"],
+        facts: ["×2 XP", "Скорость 15с"]
       },
       {
         title: "Анти-фантом лампа",
-        trigger: "Горящая Copper Bulb + аметист (3 бл.)",
-        text: "Фантомы в радиусе 20 блоков теряют цель и отлетают в облаке фиолетовых искр.",
-        facts: ["радиус: 20 бл."]
+        trigger: "Горящая Copper Bulb + аметист",
+        text: "Фантомы в радиусе 20 блоков теряют цель и отлетают в фиолетовых искрах.",
+        recipe: ["copper_bulb_lit", "+", "amethyst_block", "→", "Щит 20бл"],
+        facts: ["автоматически"]
       }
     ]
   },
   {
     id: "campfire",
     title: "Костры и привал",
+    short: "Костёр",
+    icon: "campfire",
     category: "base",
-    summary: "Уютный отдых с регеном, цветной дым как ориентир базы и быстрая готовка.",
+    summary: "Регенерация у огня, очищение у костра душ, цветной дым как маяк и быстрая раскладка еды.",
     mechanics: [
       {
         title: "Тёплый привал",
-        trigger: "Постоять у горящего костра",
-        text: "В радиусе 6 блоков обычный костёр включает Регенерацию I. Костёр душ ещё и снимает отравление, замедление, слабость и иссушение.",
-        facts: ["радиус: 6 бл.", "чистит дебаффы"]
+        trigger: "Постоять рядом с огнём (6 бл.)",
+        text: "Обычный костёр мягко лечит (Регенерация I). Костёр душ ещё и снимает отравление, замедление, слабость и иссушение.",
+        recipe: ["soul_campfire", "→", "Очищение"],
+        facts: ["6 бл."]
       },
       {
         title: "Цветной дым",
         trigger: "ПКМ красителем по костру",
-        text: "Тратит 1 краситель и поднимает в небо цветной столб частиц - удобно отмечать лагерь без координат.",
+        text: "Поднимает высокий столб цветных частиц - удобно находить базу без координат. Работает со всеми 16 цветами.",
+        recipe: ["campfire", "+", "light_blue_dye", "→", "Дым-маяк"],
         facts: ["16 цветов"]
       },
       {
-        title: "Быстрая раскладка",
+        title: "Раскладка еды",
         trigger: "Shift + ПКМ едой по костру",
-        text: "За одно нажатие заполняет все 4 слота костра сырым мясом, рыбой, картошкой или ламинарией.",
-        facts: ["до 4 слотов"]
+        text: "Сразу кладёт сырое мясо, рыбу, картошку или ламинарию на все 4 свободных слота.",
+        recipe: ["campfire", "+", "beef", "→", "4 слота"],
+        facts: ["за 1 клик"]
       }
     ]
   },
   {
     id: "bells_amethyst",
     title: "Колокол и аметист",
+    short: "Колокол",
+    icon: "bell",
     category: "base",
-    summary: "Колокол работает тревогой, а осколок аметиста запоминает к нему путь без /home.",
+    summary: "Тревога базы с подсветкой угроз и привязываемый аметистовый компас домой без /home.",
     mechanics: [
       {
         title: "Колокол-дозорный",
         trigger: "Ударить по колоколу",
-        text: "Звуковая волна на 40 блоков подсвечивает враждебных мобов на 6 секунд и шлёт предупреждение игрокам рядом.",
-        facts: ["радиус: 40 бл.", "6 с", "КД: 12 с"]
+        text: "Звуковая волна на 40 блоков подсвечивает враждебных мобов на 6 секунд и предупреждает игроков рядом.",
+        recipe: ["bell", "→", "Подсветка"],
+        facts: ["40 бл.", "КД 12 с"]
       },
       {
         title: "Аметистовый компас",
         trigger: "ПКМ Amethyst Shard по колоколу",
-        text: "Один осколок запоминает координаты колокола. Нажимай ПКМ этим осколком в руке - снизу появятся стрелка, сторона света и дистанция до дома.",
-        facts: ["в том же мире", "без /home"]
+        text: "Один осколок запоминает координаты колокола. Кликай им в руке - снизу появятся стрелка, сторона света и дистанция до дома.",
+        recipe: ["amethyst_shard", "+", "bell", "→", "Компас дома"],
+        facts: ["без /home"]
       }
     ]
   },
   {
     id: "decor",
     title: "Магия декора",
+    short: "Декор",
+    icon: "glow_item_frame",
     category: "base",
-    summary: "Быстрые удобства для строителей, магазинов и складов.",
+    summary: "Удобства для строителей, магазинов и аккуратных складов.",
     mechanics: [
       {
         title: "Невидимые рамки",
-        trigger: "Shift + ПКМ ножницами по рамке",
-        text: "Прячет рамку с предметом (работает и для светящихся). Если предмет выбить, рамка снова становится видимой - ничего не потеряется.",
-        facts: ["возврат при снятии"]
+        trigger: "Shift + ПКМ ножницами",
+        text: "Прячет рамку с предметом (включая светящуюся). Когда предмет выбьют, рамка снова становится видимой.",
+        recipe: ["shears", "+", "item_frame", "→", "Невидимая"],
+        facts: ["без потери"]
       },
       {
         title: "Копирование табличек",
-        trigger: "ПКМ пером / Shift + ПКМ пером",
-        text: "Обычный клик запоминает все 4 строки, Shift + клик вставляет их на другую табличку. Уважает приваты WorldGuard.",
-        facts: ["4 строки"]
+        trigger: "ПКМ / Shift + ПКМ пером",
+        text: "Клик пером копирует все 4 строки, Shift + клик вставляет их на другую табличку. Приваты соблюдаются.",
+        recipe: ["feather", "+", "oak_sign", "→", "Копия 4 строк"],
+        facts: ["WorldGuard OK"]
       }
     ]
   },
   {
     id: "companions",
     title: "Питомцы и жители",
+    short: "Питомцы",
+    icon: "lead",
     category: "world",
-    summary: "Бережное отношение к своим животным и нормальная перевозка жителей.",
+    summary: "Забота о приручённых животных, защита от случайного удара и поводок на жителя.",
     mechanics: [
       {
-        title: "Поглаживание",
+        title: "Поглаживание и защита",
         trigger: "Shift + ПКМ пустой рукой",
-        text: "Сердечки, короткий реген и показ HP + хозяина в actionbar для приручённых волков, кошек и лошадей.",
-        facts: ["КД: 2.5 с"]
-      },
-      {
-        title: "Защита от удара хозяина",
-        trigger: "Работает само",
-        text: "Ты больше не убьёшь случайно своего питомца - удар отменяется с предупреждением.",
-        facts: ["в config.yml"]
+        text: "Даёт сердечки, короткий реген и показывает HP с владельцем. Хозяин не может случайно ударить своего волка, кошку или лошадь.",
+        recipe: ["bone", "→", "Реген + щит"],
+        facts: ["КД 2.5 с"]
       },
       {
         title: "Поводок на жителя",
         trigger: "ПКМ поводком по жителю",
-        text: "Спокойно доводи жителя до нужной комнаты без лодок и рельсов. При желании отключается в конфиге.",
-        facts: ["1 поводок", "КД: 2 с"]
+        text: "Позволяет спокойно перевести жителя без лодок и рельсов. Отключается параметром companions.villager-leash: false.",
+        recipe: ["lead", "→", "Перевозка"],
+        facts: ["КД 2 с"]
       }
     ]
   },
   {
     id: "forgotten_mobs",
     title: "Забытые мобы и вещи",
+    short: "Мобы",
+    icon: "rabbit_foot",
     category: "world",
-    summary: "Полезные эффекты для вещей, о которых обычно забывают через час игры.",
+    summary: "Полезные эффекты для предметов и мобов, о которых обычно забывают.",
     mechanics: [
       {
         title: "Кроличья лапка",
         trigger: "Rabbit Foot в левой руке",
-        text: "Режет урон от падения на 25%, даёт +15% удачи при чистке блоков кистью и слегка повышает шанс послания в бутылке.",
-        facts: ["-25% падение", "+15% лут"]
+        text: "Режет урон от падения на 25%, даёт +15% удачи при чистке блоков кистью и слегка повышает шанс бутылки на рыбалке.",
+        recipe: ["rabbit_foot", "→", "-25% падение"],
+        facts: ["+15% лут"]
       },
       {
-        title: "Панцирь черепахи",
-        trigger: "Turtle Helmet в воде",
-        text: "Во время плавания регулярно продлевает Грацию дельфина I.",
-        facts: ["автоматически"]
-      },
-      {
-        title: "Парашют из мембраны",
-        trigger: "ПКМ Phantom Membrane в падении",
-        text: "При падении глубже 6 блоков тратит 1 мембрану и даёт Плавное падение на 5 секунд с облаком.",
-        facts: ["> 6 бл.", "5 с", "КД: 4 с"]
+        title: "Шлем черепахи и мембрана",
+        trigger: "Вода / ПКМ в падении (>6 бл.)",
+        text: "Шлем черепахи продлевает Грацию дельфина I в воде. Мембрана фантома в воздухе срабатывает как парашют на 5 секунд.",
+        recipe: ["phantom_membrane", "→", "Парашют 5с"],
+        facts: ["turtle_helmet OK"]
       },
       {
         title: "Летучая мышь-разведчик",
         trigger: "ПКМ Glow Berries по мыши",
-        text: "Рисует след частиц к ближайшему сундуку, алмазной руде, спавнеру или древним обломкам в радиусе 18 блоков.",
-        facts: ["1 ягода", "КД: 10 с"]
+        text: "Прокладывает след частиц к ближайшему сундуку, алмазам, спавнеру или древним обломкам (18 бл.).",
+        recipe: ["glow_berries", "→", "diamond"],
+        facts: ["КД 10 с"]
       }
     ]
   },
   {
     id: "ocean",
     title: "Тайны океана",
+    short: "Океан",
+    icon: "nautilus_shell",
     category: "world",
-    summary: "Небольшие находки на рыбалке и морской компас.",
+    summary: "Морские находки на рыбалке и поиск океана по раковине наутилуса.",
     mechanics: [
       {
         title: "Послание в бутылке",
         trigger: "Ловить рыбу удочкой",
-        text: "С шансом 8% (в грозу в 1.5 раза чаще) приходит подписанная книга с историей и ориентиром неподалёку.",
-        facts: ["шанс: 8%", "в грозу: ×1.5"]
+        text: "Шанс 8% (в грозу в 1.5 раза выше) выловить подписанную книгу с короткой историей и ориентиром неподалёку.",
+        recipe: ["fishing_rod", "→", "written_book"],
+        facts: ["8%", "гроза ×1.5"]
       },
       {
         title: "Зов наутилуса",
-        trigger: "ПКМ Nautilus Shell",
-        text: "Ищет ближайший океанский биом в радиусе до 512 блоков и показывает стрелку, сторону света и дистанцию.",
-        facts: ["до 512 бл.", "КД: 15 с"]
+        trigger: "ПКМ Nautilus Shell в руке",
+        text: "Ищет ближайший океанский биом до 512 блоков и показывает стрелку, сторону света и дистанцию.",
+        recipe: ["nautilus_shell", "→", "Компас моря"],
+        facts: ["512 бл.", "КД 15 с"]
       }
     ]
   },
   {
     id: "codex",
-    title: "Кодекс /vr и настройки",
+    title: "Кодекс /vr",
+    short: "Кодекс",
+    icon: "book",
     category: "ui",
-    summary: "Вся шпаргалка прямо в игре - не нужно выходить в браузер.",
+    summary: "Вся эта шпаргалка есть прямо внутри игры - вместе с личными и админ-тумблерами.",
     mechanics: [
       {
-        title: "Игровое меню",
-        trigger: "Команда /vr",
-        text: "Показывает все 12 модулей. ЛКМ открывает карточки фишек, ПКМ включает или выключает модуль лично для тебя.",
-        facts: ["не мешает другим"]
-      },
-      {
-        title: "Настройки и админ-тумблеры",
-        trigger: "/vr settings или кнопка внутри",
-        text: "Личные тумблеры actionbar, звуков и 3D-пингов хранятся в SQLite/MySQL. Операторы могут выключать модули на всём сервере без рестарта.",
-        facts: ["сохранение в БД"]
+        title: "Игровое меню и настройки",
+        trigger: "/vr или /vr settings",
+        text: "ЛКМ открывает карточки фишек модуля, ПКМ включает или выключает модуль лично для тебя. У админа внутри есть переключатель на весь сервер.",
+        recipe: ["comparator", "→", "SQLite / MySQL"],
+        facts: ["без рестарта"]
       }
     ]
   }
 ];
 
-const modulesContainer = document.getElementById("modulesContainer");
-const moduleNav = document.getElementById("moduleNav");
+const invGrid = document.getElementById("invGrid");
+const inspector = document.getElementById("inspector");
+const manualGrid = document.getElementById("manualGrid");
 const searchInput = document.getElementById("searchInput");
-const resultCount = document.getElementById("resultCount");
-const emptyState = document.getElementById("emptyState");
-const chips = Array.from(document.querySelectorAll(".chip"));
-const sidebar = document.getElementById("sidebar");
-const navToggle = document.getElementById("navToggle");
-const drawerClose = document.getElementById("drawerClose");
-const backdrop = document.getElementById("backdrop");
+const emptyMsg = document.getElementById("emptyMsg");
+const filterChips = Array.from(document.querySelectorAll(".tab-chip"));
 const toast = document.getElementById("toast");
-const toastSub = document.getElementById("toastSub");
+const toastCmd = document.getElementById("toastCmd");
 const copyTimers = new WeakMap();
+
+let selectedId = MODULES[0].id;
+let activeCategory = "all";
 let toastTimer;
 
-let activeCategory = "all";
+const KNOWN_TEX = new Set([
+  "spyglass", "goat_horn", "brush", "sniffer_egg", "lightning_rod", "campfire",
+  "soul_campfire", "bell", "glow_item_frame", "item_frame", "lead", "rabbit_foot",
+  "nautilus_shell", "book", "written_book", "echo_shard", "amethyst_shard",
+  "copper_ingot", "feather", "shears", "phantom_membrane", "turtle_helmet",
+  "glow_berries", "experience_bottle", "emerald", "diamond", "name_tag",
+  "light_blue_dye", "beef", "comparator", "armadillo_scute", "turtle_scute",
+  "fishing_rod", "oak_sign", "bone", "ender_eye", "ancient_debris", "glass_bottle",
+  "cracked_stone_bricks", "stone_bricks", "copper_bulb_lit", "amethyst_block"
+]);
 
-function escapeHtml(text) {
-  return String(text)
+function escapeHtml(value) {
+  return String(value)
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
 
-function showToast(cmd) {
-  toastSub.textContent = cmd;
-  toast.classList.add("is-open");
-  if (toastTimer) {
-    clearTimeout(toastTimer);
+function renderRecipe(tokens) {
+  if (!tokens || !tokens.length) {
+    return "";
   }
-  toastTimer = setTimeout(() => {
-    toast.classList.remove("is-open");
-  }, 1900);
+  const html = tokens
+    .map((tok) => {
+      if (tok === "+" || tok === "→") {
+        return `<span class="r-op">${tok}</span>`;
+      }
+      if (KNOWN_TEX.has(tok)) {
+        return `<span class="r-slot"><img class="pix" src="${TEX(tok)}" alt="" width="24" height="24"></span>`;
+      }
+      return `<span class="r-out">${escapeHtml(tok)}</span>`;
+    })
+    .join("");
+  return `<div class="recipe-bar">${html}</div>`;
 }
 
-function renderSidebarNav() {
-  moduleNav.innerHTML = MODULES.map(
-    (mod) => `<a href="#${mod.id}" class="nav-link" data-nav="${mod.id}">${ICONS[mod.id] || ""}<span>${escapeHtml(mod.title)}</span></a>`
-  ).join("");
+function renderSlots() {
+  invGrid.innerHTML = MODULES.map((mod) => {
+    const selected = mod.id === selectedId;
+    return `
+      <button type="button" role="tab" aria-selected="${selected}" class="inv-slot ${selected ? "is-selected" : ""}" data-id="${mod.id}">
+        <img class="pix" src="${TEX(mod.icon)}" alt="" width="36" height="36">
+        <span class="inv-slot-name">${escapeHtml(mod.short)}</span>
+      </button>`;
+  }).join("");
 }
 
-function renderModule(mod, index) {
-  const mechanicsHtml = mod.mechanics
+function renderInspector() {
+  const mod = MODULES.find((m) => m.id === selectedId) || MODULES[0];
+  const cardsHtml = mod.mechanics
     .map((m) => {
-      const facts = m.facts && m.facts.length
-        ? `<ul class="mech-facts">${m.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul>`
-        : "";
+      const facts = (m.facts || []).map((f) => `<span>${escapeHtml(f)}</span>`).join("");
       return `
-        <article class="mechanic-row">
-          <div class="mech-left">
-            <div class="mech-title">${escapeHtml(m.title)}</div>
-            <div class="mech-trigger">${escapeHtml(m.trigger)}</div>
-          </div>
-          <div class="mech-right">
-            <p>${escapeHtml(m.text)}</p>
-            ${facts}
-          </div>
+        <article class="mech-card">
+          ${renderRecipe(m.recipe)}
+          <h3>${escapeHtml(m.title)}</h3>
+          <div class="mech-trigger">${escapeHtml(m.trigger)}</div>
+          <p>${escapeHtml(m.text)}</p>
+          <div class="fact-line">${facts}</div>
         </article>`;
     })
     .join("");
 
-  let tableHtml = "";
-  if (mod.table) {
-    const head = mod.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("");
-    const body = mod.table.rows
-      .map((row) => {
-        const dotColor = row[4] || "#e6b450";
-        return `<tr>
-          <td><span class="horn-dot" style="background:${dotColor}"></span><code>${escapeHtml(row[0])}</code></td>
-          <td>${escapeHtml(row[1])}</td>
-          <td>${escapeHtml(row[2])}</td>
-          <td><code>${escapeHtml(row[3])}</code></td>
-        </tr>`;
-      })
-      .join("");
-    tableHtml = `
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr>${head}</tr></thead>
-          <tbody>${body}</tbody>
-        </table>
-      </div>`;
+  let hornsHtml = "";
+  if (mod.horns) {
+    hornsHtml = `<div class="horn-grid">${mod.horns
+      .map(
+        (h) => `
+          <div class="horn-row">
+            <div>
+              <strong><code>${escapeHtml(h.key)}</code> - ${escapeHtml(h.name)}</strong>
+              <p>${escapeHtml(h.desc)}</p>
+            </div>
+            <span class="horn-cd">${escapeHtml(h.cd)}</span>
+          </div>`
+      )
+      .join("")}</div>`;
   }
 
-  return `
-    <section class="slab module-section reveal" id="${mod.id}" data-category="${mod.category}" style="transition-delay:${Math.min(index * 35, 140)}ms">
-      <div class="slab-head">
-        <div class="slab-title-wrap">
-          <div class="pixel-badge" aria-hidden="true">${ICONS[mod.id] || ""}</div>
-          <div>
-            <h2>${escapeHtml(mod.title)}</h2>
-            <span class="module-key">${escapeHtml(mod.id)}</span>
-          </div>
-        </div>
+  inspector.innerHTML = `
+    <div class="insp-header">
+      <div class="insp-pedestal">
+        <img class="pix" src="${TEX(mod.icon)}" alt="" width="52" height="52">
       </div>
-      <p class="module-summary">${escapeHtml(mod.summary)}</p>
-      <div class="mechanics-list">${mechanicsHtml}</div>
-      ${tableHtml}
-    </section>`;
+      <div class="insp-meta">
+        <h2>${escapeHtml(mod.title)}</h2>
+        <p>${escapeHtml(mod.summary)}</p>
+        <span class="insp-id">modules.${escapeHtml(mod.id)}</span>
+      </div>
+    </div>
+    <div class="insp-cards">${cardsHtml}</div>
+    ${hornsHtml}
+  `;
+  inspector.style.animation = "none";
+  void inspector.offsetWidth;
+  inspector.style.animation = "";
 }
 
 function matchesQuery(mod, query) {
@@ -408,150 +428,147 @@ function matchesQuery(mod, query) {
   const haystack = [
     mod.id,
     mod.title,
+    mod.short,
     mod.summary,
     ...mod.mechanics.flatMap((m) => [m.title, m.trigger, m.text, ...(m.facts || [])]),
-    ...(mod.table ? mod.table.rows.flat() : [])
+    ...(mod.horns ? mod.horns.flatMap((h) => [h.key, h.name, h.desc]) : [])
   ]
     .join(" ")
     .toLowerCase();
   return haystack.includes(query);
 }
 
-function renderList() {
+function renderManual() {
   const query = searchInput.value.trim().toLowerCase();
-  const filtered = MODULES.filter((mod) => {
+  const list = MODULES.filter((mod) => {
     const catOk = activeCategory === "all" || mod.category === activeCategory;
     return catOk && matchesQuery(mod, query);
   });
 
-  modulesContainer.innerHTML = filtered.map((mod, idx) => renderModule(mod, idx)).join("");
-  emptyState.hidden = filtered.length !== 0;
-  resultCount.textContent = filtered.length === MODULES.length
-    ? `${filtered.length} модулей`
-    : `найдено ${filtered.length} из ${MODULES.length}`;
+  manualGrid.innerHTML = list
+    .map((mod) => {
+      const items = mod.mechanics.map((m) => `<li>${escapeHtml(m.title)}</li>`).join("");
+      const extra = mod.horns ? `<li>8 отдельных мелодий и кулдаунов</li>` : "";
+      return `
+        <article class="manual-card" data-open="${mod.id}">
+          <div class="manual-card-head">
+            <div class="manual-icon-box">
+              <img class="pix" src="${TEX(mod.icon)}" alt="" width="30" height="30">
+            </div>
+            <div>
+              <h3>${escapeHtml(mod.title)}</h3>
+              <span>${escapeHtml(mod.id)}</span>
+            </div>
+          </div>
+          <p>${escapeHtml(mod.summary)}</p>
+          <ul class="manual-list">${items}${extra}</ul>
+          <span class="manual-open">Открыть в инвентаре →</span>
+        </article>`;
+    })
+    .join("");
 
-  for (const link of moduleNav.querySelectorAll(".nav-link")) {
-    const visible = filtered.some((m) => m.id === link.dataset.nav);
-    link.style.opacity = visible ? "1" : "0.35";
+  emptyMsg.hidden = list.length !== 0;
+
+  if (query && list.length > 0 && !list.some((m) => m.id === selectedId)) {
+    selectedId = list[0].id;
+    renderSlots();
+    renderInspector();
   }
-
-  observeReveals();
-  observeSections();
 }
 
-let revealObserver;
-let sectionObserver;
-
-function observeReveals() {
-  if (revealObserver) {
-    revealObserver.disconnect();
+function selectModule(id, shouldScroll) {
+  selectedId = id;
+  renderSlots();
+  renderInspector();
+  if (shouldScroll) {
+    document.getElementById("workbench").scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  const nodes = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    nodes.forEach((n) => n.classList.add("is-visible"));
-    return;
-  }
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
-  );
-  nodes.forEach((n) => revealObserver.observe(n));
 }
 
-function observeSections() {
-  if (sectionObserver) {
-    sectionObserver.disconnect();
+function showToast(cmd) {
+  toastCmd.textContent = cmd;
+  toast.classList.add("is-open");
+  if (toastTimer) {
+    clearTimeout(toastTimer);
   }
-  const targets = document.querySelectorAll(".hero, .module-section, .doc-section");
-  const links = document.querySelectorAll(".sidebar .nav-link");
-  sectionObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) {
-          continue;
-        }
-        const id = entry.target.id;
-        for (const link of links) {
-          link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-        }
-      }
-    },
-    { rootMargin: "-16% 0px -70% 0px", threshold: 0 }
-  );
-  targets.forEach((t) => sectionObserver.observe(t));
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("is-open");
+  }, 1900);
 }
 
-function setDrawer(open) {
-  sidebar.classList.toggle("is-open", open);
-  backdrop.hidden = !open;
-  navToggle.setAttribute("aria-expanded", String(open));
-}
+invGrid.addEventListener("click", (event) => {
+  const slot = event.target.closest(".inv-slot");
+  if (slot) {
+    selectModule(slot.dataset.id, false);
+  }
+});
 
-for (const chip of chips) {
+manualGrid.addEventListener("click", (event) => {
+  const card = event.target.closest(".manual-card");
+  if (card) {
+    selectModule(card.dataset.open, true);
+  }
+});
+
+for (const chip of filterChips) {
   chip.addEventListener("click", () => {
     activeCategory = chip.dataset.filter;
-    chips.forEach((c) => c.classList.toggle("is-active", c === chip));
-    renderList();
+    filterChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+    renderManual();
   });
 }
 
-searchInput.addEventListener("input", renderList);
+searchInput.addEventListener("input", renderManual);
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && document.activeElement !== searchInput && document.activeElement.tagName !== "INPUT") {
+  if (event.key === "/" && document.activeElement !== searchInput) {
     event.preventDefault();
     searchInput.focus();
-  } else if (event.key === "Escape") {
-    if (sidebar.classList.contains("is-open")) {
-      setDrawer(false);
-    } else if (document.activeElement === searchInput) {
-      searchInput.value = "";
-      searchInput.blur();
-      renderList();
-    }
+    return;
+  }
+  if (event.key === "Escape" && document.activeElement === searchInput) {
+    searchInput.value = "";
+    searchInput.blur();
+    renderManual();
+    return;
+  }
+  if (document.activeElement === searchInput) {
+    return;
+  }
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    const idx = MODULES.findIndex((m) => m.id === selectedId);
+    const next = event.key === "ArrowRight"
+      ? (idx + 1) % MODULES.length
+      : (idx - 1 + MODULES.length) % MODULES.length;
+    selectModule(MODULES[next].id, false);
   }
 });
 
 document.addEventListener("click", (event) => {
   const copyBtn = event.target.closest(".copy-btn");
-  if (copyBtn) {
-    const text = copyBtn.dataset.copy;
-    navigator.clipboard?.writeText(text).catch(() => {});
-    if (!copyBtn.dataset.label) {
-      copyBtn.dataset.label = copyBtn.textContent;
-    }
-    const prevTimer = copyTimers.get(copyBtn);
-    if (prevTimer) {
-      clearTimeout(prevTimer);
-    }
-    copyBtn.textContent = "Скопировано";
-    copyBtn.classList.add("copied");
-    showToast(text);
-    const timer = setTimeout(() => {
-      copyBtn.textContent = copyBtn.dataset.label;
-      copyBtn.classList.remove("copied");
-      copyTimers.delete(copyBtn);
-    }, 1500);
-    copyTimers.set(copyBtn, timer);
+  if (!copyBtn) {
     return;
   }
-
-  const navLink = event.target.closest(".sidebar .nav-link");
-  if (navLink && window.innerWidth <= 960) {
-    setDrawer(false);
+  const cmd = copyBtn.dataset.copy;
+  navigator.clipboard?.writeText(cmd).catch(() => {});
+  if (!copyBtn.dataset.label) {
+    copyBtn.dataset.label = copyBtn.textContent;
   }
+  const prev = copyTimers.get(copyBtn);
+  if (prev) {
+    clearTimeout(prev);
+  }
+  copyBtn.textContent = "Скопировано";
+  copyBtn.classList.add("copied");
+  showToast(cmd);
+  const timer = setTimeout(() => {
+    copyBtn.textContent = copyBtn.dataset.label;
+    copyBtn.classList.remove("copied");
+    copyTimers.delete(copyBtn);
+  }, 1500);
+  copyTimers.set(copyBtn, timer);
 });
 
-navToggle.addEventListener("click", () => setDrawer(!sidebar.classList.contains("is-open")));
-drawerClose.addEventListener("click", () => setDrawer(false));
-backdrop.addEventListener("click", () => setDrawer(false));
-
-renderSidebarNav();
-renderList();
+renderSlots();
+renderInspector();
+renderManual();
