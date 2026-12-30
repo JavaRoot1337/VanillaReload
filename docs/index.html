@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VanillaReload - Справочник механик</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23a9511e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%23fcfaf5'%3EV%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Простой и подробный справочник всех 12 модулей плагина VanillaReload для Paper и Folia 26.2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="mobile-bar">
+    <a href="#top" class="mobile-brand">VanillaReload</a>
+    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sidebar">Разделы</button>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Навигация по модулям">
+      <div class="sidebar-head">
+        <a href="#top" class="brand">VanillaReload</a>
+        <div class="sidebar-head-right">
+          <span class="version-tag">v1.0.0</span>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="Закрыть меню">×</button>
+        </div>
+      </div>
+
+      <label class="search-wrap" for="searchInput">
+        <span class="sr-only">Поиск по механикам</span>
+        <input id="searchInput" type="search" placeholder="Поиск: эхо, рог, лошадь..." autocomplete="off">
+        <kbd class="search-kbd">/</kbd>
+      </label>
+
+      <nav class="nav-groups">
+        <div class="nav-group">
+          <div class="nav-label">Основы</div>
+          <a href="#intro" class="nav-link active">Что это</a>
+          <a href="#install" class="nav-link">Установка</a>
+          <a href="#commands" class="nav-link">Команды и права</a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-label">Модули (12)</div>
+          <div id="moduleNav"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="https://github.com/JavaRoot1337/VanillaReload/releases/tag/v1.0.0" target="_blank" rel="noopener">Релиз v1.0.0</a>
+        <a href="https://github.com/JavaRoot1337/VanillaReload" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <main class="content">
+      <section class="intro" id="intro">
+        <h1>VanillaReload</h1>
+        <p class="lead">Справочник по всем механикам плагина. Он даёт понятный смысл забытым предметам, блокам и мобам Minecraft без модов, текстурпаков и лишнего мусора в чате.</p>
+
+        <dl class="meta-strip">
+          <div>
+            <dt>Ядро</dt>
+            <dd>Paper / Folia 26.2</dd>
+          </div>
+          <div>
+            <dt>Java</dt>
+            <dd>25+</dd>
+          </div>
+          <div>
+            <dt>Модули</dt>
+            <dd>12 независимых</dd>
+          </div>
+          <div>
+            <dt>В игре</dt>
+            <dd><code>/vr</code> - кодекс</dd>
+          </div>
+        </dl>
+
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="https://github.com/JavaRoot1337/VanillaReload/releases/download/v1.0.0/VanillaReload-1.0.0.jar">Скачать JAR</a>
+          <a class="btn btn-quiet" href="#spyglass">Перейти к механикам</a>
+        </div>
+      </section>
+
+      <section class="filter-bar" aria-label="Фильтр по категориям">
+        <button type="button" class="chip is-active" data-filter="all">Все модули</button>
+        <button type="button" class="chip" data-filter="scout">Поиск и разведка</button>
+        <button type="button" class="chip" data-filter="base">База и уют</button>
+        <button type="button" class="chip" data-filter="world">Природа и мобы</button>
+        <button type="button" class="chip" data-filter="ui">Меню и настройки</button>
+        <span class="result-count" id="resultCount"></span>
+      </section>
+
+      <div id="modulesContainer" class="modules"></div>
+      <p class="empty-state" id="emptyState" hidden>По этому запросу ничего не нашлось. Попробуй другое слово: например, «пинг», «компас», «кисть» или «фантом».</p>
+
+      <section class="doc-section" id="install">
+        <div class="section-head">
+          <h2>Установка и первый запуск</h2>
+          <span class="module-key">setup</span>
+        </div>
+        <ol class="steps-list">
+          <li>Положи файл <code>VanillaReload-1.0.0.jar</code> в папку <code>plugins</code> на сервере Paper или Folia <code>26.2</code> (Java <code>25+</code>).</li>
+          <li>Запусти сервер. Плагин сам создаст <code>config.yml</code>, <code>message.yml</code> и базу SQLite <code>vanillareload.db</code>.</li>
+          <li>Открой <code>/vr</code> прямо в игре - появится меню со всеми 12 модулями и подсказками.</li>
+          <li>Ненужный модуль можно выключить прямо в меню (для операторов) или через <code>modules.&lt;id&gt;: false</code> в <code>config.yml</code>.</li>
+        </ol>
+        <div class="note-box">
+          <strong>Оптимизация и БД.</strong> По умолчанию используется встроенный SQLite (режим WAL). Для сети серверов можно переключить <code>storage.type</code> на <code>mysql</code>. В конфиге поддерживаются обычные цвета <code>&amp;7</code> и hex <code>&amp;#E6B450</code>.
+        </div>
+      </section>
+
+      <section class="doc-section" id="commands">
+        <div class="section-head">
+          <h2>Команды и права</h2>
+          <span class="module-key">cli</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Команда</th>
+                <th>Право</th>
+                <th>Зачем нужна</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/vr</code> <span class="muted">(/vanillareload)</span></td>
+                <td><code>vanillareload.use</code></td>
+                <td>Открывает главный кодекс со всеми модулями.</td>
+                <td><button type="button" class="copy-btn" data-copy="/vr">Копировать</button></td>
+              </tr>
+              <tr>
+                <td><code>/vr settings</code></td>
+                <td><code>vanillareload.use</code></td>
+                <td>Меню личных настроек: actionbar, звуки и 3D-пинги.</td>
+                <td><button type="button" class="copy-btn" data-copy="/vr settings">Копировать</button></td>
+              </tr>
+              <tr>
+                <td><code>/vr toggle actionbar</code></td>
+                <td><code>vanillareload.use</code></td>
+                <td>Быстрый переключатель (также <code>sounds</code> и <code>pings</code>).</td>
+                <td><button type="button" class="copy-btn" data-copy="/vr toggle actionbar">Копировать</button></td>
+              </tr>
+              <tr>
+                <td><code>/vr module &lt;id&gt;</code></td>
+                <td><code>vanillareload.admin</code></td>
+                <td>Включает или выключает выбранный модуль без рестарта.</td>
+                <td><button type="button" class="copy-btn" data-copy="/vr module spyglass">Копировать</button></td>
+              </tr>
+              <tr>
+                <td><code>/vr reload</code></td>
+                <td><code>vanillareload.admin</code></td>
+                <td>Перечитывает <code>config.yml</code> и <code>message.yml</code> с авто-миграцией.</td>
+                <td><button type="button" class="copy-btn" data-copy="/vr reload">Копировать</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small-note">Если стоит PlaceholderAPI, доступны плейсхолдеры <code>%vanillareload_modules_enabled%</code> и <code>%vanillareload_module_&lt;id&gt;%</code>.</p>
+      </section>
+
+      <footer class="site-foot">
+        <span>VanillaReload 1.0.0 - Paper / Folia 26.2</span>
+        <span>Все значения чисел соответствуют стандартному <code>config.yml</code></span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
