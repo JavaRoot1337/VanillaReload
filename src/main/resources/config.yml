@@ -1,0 +1,114 @@
+storage:
+  # sqlite или mysql
+  type: "sqlite"
+  sqlite-file: "vanillareload.db"
+  mysql:
+    host: "127.0.0.1"
+    port: 3306
+    database: "vanillareload"
+    username: "root"
+    password: ""
+    params: "useSSL=false&characterEncoding=utf8"
+    pool-size: 6
+    max-lifetime-ms: 1800000
+
+# интервал автосохранения настроек игроков в секундах
+autosave-seconds: 60
+
+worlds:
+  # пустой список - все миры
+  allowed: []
+  disabled: []
+
+modules:
+  spyglass: true
+  goat_horn: true
+  brush: true
+  sniffer: true
+  copper_tech: true
+  campfire: true
+  bells_amethyst: true
+  decor: true
+  companions: true
+  forgotten_mobs: true
+  ocean: true
+  codex: true
+
+spyglass:
+  scan-range: 48
+  ping-range: 64
+  ping-duration-sec: 8
+  ping-cooldown-sec: 5
+  echo-range: 28
+  echo-cooldown-sec: 20
+  consume-echo-shard: true
+
+goat-horn:
+  pet-recall-radius: 48
+  ally-radius: 18
+  seek-radius: 40
+  cooldowns:
+    ponder: 25
+    sing: 35
+    seek: 20
+    feel: 40
+    admire: 30
+    call: 30
+    yearn: 22
+    dream: 45
+
+brush:
+  strokes-required: 3
+  loot-chance: 0.35
+  track-placed-blocks: true
+
+sniffer:
+  biome-bonus-chance: 0.65
+  deep-rare-chance: 0.20
+
+copper-tech:
+  charge-duration-sec: 180
+  resonance-radius: 8
+  anti-phantom-radius: 20
+
+campfire:
+  rest-radius: 6
+  rest-delay-ticks: 80
+  cleanse-on-soul: true
+  colored-smoke: true
+
+bells-amethyst:
+  alert-radius: 40
+  glow-seconds: 6
+  cooldown-sec: 12
+
+companions:
+  protect-own-pets: true
+  villager-leash: true
+  villager-leash-cooldown-sec: 2
+
+forgotten-mobs:
+  rabbit-foot-loot-bonus: 0.15
+  rabbit-foot-fall-reduction: 0.25
+  membrane-slow-fall-sec: 5
+  bat-scout-radius: 22
+
+ocean:
+  bottle-chance: 0.08
+  storm-bonus-multiplier: 1.5
+  nautilus-cooldown-sec: 15
+
+sounds:
+  ping: "BLOCK_NOTE_BLOCK_CHIME;0.8;1.6"
+  horn-cast: "ITEM_GOAT_HORN_SOUND_0;0.5;1.1"
+  brush-done: "ITEM_BRUSH_BRUSHING_GENERIC;0.9;1.15"
+  relic-found: "UI_TOAST_CHALLENGE_COMPLETE;0.65;1.25"
+  copper-charge: "BLOCK_TRIAL_SPAWNER_DETECT_PLAYER;0.75;1.4"
+  bell-alert: "BLOCK_BELL_RESONATE;0.9;1.0"
+  compass-bind: "BLOCK_AMETHYST_BLOCK_CHIME;0.9;1.35"
+  pet-care: "ENTITY_CAT_PURREOW;0.6;1.2"
+  membrane-parachute: "ENTITY_PHANTOM_FLAP;0.7;1.3"
+  gui-click: "UI_BUTTON_CLICK;0.55;1.2"
+  toggle-on: "ENTITY_EXPERIENCE_ORB_PICKUP;0.55;1.4"
+  toggle-off: "ENTITY_EXPERIENCE_ORB_PICKUP;0.45;0.75"
+  error: "ENTITY_VILLAGER_NO;0.7;1.0"
