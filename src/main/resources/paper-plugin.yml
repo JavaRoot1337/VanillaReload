@@ -1,0 +1,20 @@
+name: VanillaReload
+version: '${version}'
+main: ru.javaroot.vanillareload.VanillaReload
+loader: ru.javaroot.vanillareload.platform.LibraryLoader
+api-version: '26.2'
+folia-supported: true
+authors: [JavaRoot]
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+permissions:
+  vanillareload.use:
+    default: true
+  vanillareload.admin:
+    default: op
+  vanillareload.bypass:
+    default: false
