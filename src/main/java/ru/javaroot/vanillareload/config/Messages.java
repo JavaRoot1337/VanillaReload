@@ -1,0 +1,96 @@
+package ru.javaroot.vanillareload.config;
+
+import org.bukkit.configuration.file.FileConfiguration;
+
+public final class Messages {
+
+    public final String noPermission;
+    public final String onlyPlayers;
+    public final String reloaded;
+    public final String moduleToggled;
+    public final String moduleNotFound;
+    public final String prefToggled;
+    public final String cooldown;
+    public final String pingSent;
+    public final String pingTag;
+    public final String echoFound;
+    public final String echoEmpty;
+    public final String hornActivated;
+    public final String hornPets;
+    public final String hornOreNear;
+    public final String hornOreNone;
+    public final String hornBeacon;
+    public final String brushProgress;
+    public final String brushDone;
+    public final String brushLoot;
+    public final String snifferRelic;
+    public final String copperCharged;
+    public final String copperDischarge;
+    public final String campfireRest;
+    public final String campfireSmoke;
+    public final String bellAlert;
+    public final String bellBound;
+    public final String bellCompass;
+    public final String decorInvisible;
+    public final String decorVisible;
+    public final String signCopied;
+    public final String signPasted;
+    public final String petCare;
+    public final String petProtected;
+    public final String parachute;
+    public final String batScoutFound;
+    public final String batScoutEmpty;
+    public final String oceanBottle;
+    public final String nautilusHint;
+    public final String nautilusNone;
+    public final String codexTitle;
+    public final String settingsTitle;
+    public final String barFill;
+    public final String barEmpty;
+
+    public Messages(FileConfiguration raw) {
+        this.noPermission = raw.getString("general.no-permission", "&#E06C75Недостаточно прав.");
+        this.onlyPlayers = raw.getString("general.only-players", "&#E06C75Команда доступна только игрокам.");
+        this.reloaded = raw.getString("general.reloaded", "&#6DD17AVanillaReload перезагружен (%ms% мс).");
+        this.moduleToggled = raw.getString("general.module-toggled", "&7Модуль &f%module% &7теперь: %state%");
+        this.moduleNotFound = raw.getString("general.module-not-found", "&#E06C75Модуль %module% не найден.");
+        this.prefToggled = raw.getString("general.pref-toggled", "&7Настройка &f%setting%&7: %state%");
+        this.cooldown = raw.getString("general.cooldown", "&7Подожди &e%seconds%с &7перед повторным использованием.");
+        this.pingSent = raw.getString("spyglass.ping-sent", "&#7CC7E8Метка поставлена: &f%target% &8(%dist%м)");
+        this.pingTag = raw.getString("spyglass.ping-tag", "&#7CC7E8◆ &f%target% &8[%dist%м]");
+        this.echoFound = raw.getString("spyglass.echo-found", "&#7CC7E8Эхо-скан: &f%info%");
+        this.echoEmpty = raw.getString("spyglass.echo-empty", "&7Эхо-скан ничего не уловил поблизости.");
+        this.hornActivated = raw.getString("horn.activated", "&#E6B450%melody% &8| &7активировано");
+        this.hornPets = raw.getString("horn.pets", "&#6DD17AОтозвалось питомцев: &f%count%");
+        this.hornOreNear = raw.getString("horn.ore-near", "&#7CC7E8Отклик глубины: &f%ore% &8(~%dist%м, %dir%)");
+        this.hornOreNone = raw.getString("horn.ore-none", "&7Под землёй рядом тихо.");
+        this.hornBeacon = raw.getString("horn.beacon", "&#E6B450%player% &7поднял маяк сбора &8(%arrow% %dist%м)");
+        this.brushProgress = raw.getString("brush.progress", "&#E6B450Очистка &8| %bar% &f%step%/%total%");
+        this.brushDone = raw.getString("brush.done", "&#6DD17AБлок очищен");
+        this.brushLoot = raw.getString("brush.loot", "&#E6B450Находка: &f%item%");
+        this.snifferRelic = raw.getString("sniffer.relic", "&#6DD17AНюхач откопал реликвию: &f%item%");
+        this.copperCharged = raw.getString("copper.charged", "&#7CC7E8Громоотвод зарядился от молнии");
+        this.copperDischarge = raw.getString("copper.discharge", "&#7CC7E8Разряд меди: &f+опыт и рывок");
+        this.campfireRest = raw.getString("campfire.rest", "&#E6B450Тёплый привал &8| &7%effect%");
+        this.campfireSmoke = raw.getString("campfire.smoke", "&#6DD17AЦветной дым настроен");
+        this.bellAlert = raw.getString("bell.alert", "&#E06C75Тревога колокола! &7Обнаружено угроз: &f%count%");
+        this.bellBound = raw.getString("bell.bound", "&#7CC7E8Осколок привязан к колоколу &8(%x%, %y%, %z%)");
+        this.bellCompass = raw.getString("bell.compass", "&#7CC7E8Дом: &f%arrow% %dist%м &8(%dir%)");
+        this.decorInvisible = raw.getString("decor.invisible", "&#6DD17AРамка скрыта");
+        this.decorVisible = raw.getString("decor.visible", "&7Рамка снова видна");
+        this.signCopied = raw.getString("decor.sign-copied", "&#7CC7E8Текст таблички скопирован");
+        this.signPasted = raw.getString("decor.sign-pasted", "&#6DD17AТекст вставлен");
+        this.petCare = raw.getString("companions.pet-care", "&#6DD17A%pet% &8| &c%hp%&7/%max% HP &8| &7хозяин: &f%owner%");
+        this.petProtected = raw.getString("companions.pet-protected", "&#E06C75Это твой питомец, урон отменён");
+        this.parachute = raw.getString("forgotten.parachute", "&#7CC7E8Парашют из мембраны активен");
+        this.batScoutFound = raw.getString("forgotten.bat-found", "&#7CC7E8Мышь указала путь: &f%target% &8(%dist%м)");
+        this.batScoutEmpty = raw.getString("forgotten.bat-empty", "&7Мышь не нашла ничего ценного рядом.");
+        this.oceanBottle = raw.getString("ocean.bottle", "&#7CC7E8Послание в бутылке! &7Проверь инвентарь.");
+        this.nautilusHint = raw.getString("ocean.nautilus-hint", "&#7CC7E8Шум моря: &f%arrow% %dist%м &8(%dir%)");
+        this.nautilusNone = raw.getString("ocean.nautilus-none", "&7Океан слишком далеко.");
+        this.codexTitle = raw.getString("gui.codex-title", "&#E6B450VanillaReload &8| &7Кодекс");
+        this.settingsTitle = raw.getString("gui.settings-title", "&#7CC7E8VanillaReload &8| &7Настройки");
+        this.barFill = raw.getString("gui.bar-fill", "█");
+        this.barEmpty = raw.getString("gui.bar-empty", "░");
+    }
+}
