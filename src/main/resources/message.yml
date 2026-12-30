@@ -1,0 +1,68 @@
+general:
+  no-permission: "&#E06C75Недостаточно прав."
+  only-players: "&#E06C75Команда доступна только игрокам."
+  reloaded: "&#6DD17AVanillaReload перезагружен (%ms% мс)."
+  module-toggled: "&7Модуль &f%module% &7теперь: %state%"
+  module-not-found: "&#E06C75Модуль %module% не найден."
+  pref-toggled: "&7Настройка &f%setting%&7: %state%"
+  cooldown: "&7Подожди &e%seconds%с &7перед повторным использованием."
+
+spyglass:
+  ping-sent: "&#7CC7E8Метка поставлена: &f%target% &8(%dist%м)"
+  ping-tag: "&#7CC7E8◆ &f%target% &8[%dist%м]"
+  echo-found: "&#7CC7E8Эхо-скан: &f%info%"
+  echo-empty: "&7Эхо-скан ничего не уловил поблизости."
+
+horn:
+  activated: "&#E6B450%melody% &8| &7активировано"
+  pets: "&#6DD17AОтозвалось питомцев: &f%count%"
+  ore-near: "&#7CC7E8Отклик глубины: &f%ore% &8(~%dist%м, %dir%)"
+  ore-none: "&7Под землёй рядом тихо."
+  beacon: "&#E6B450%player% &7поднял маяк сбора &8(%arrow% %dist%м)"
+
+brush:
+  progress: "&#E6B450Очистка &8| %bar% &f%step%/%total%"
+  done: "&#6DD17AБлок очищен"
+  loot: "&#E6B450Находка: &f%item%"
+
+sniffer:
+  relic: "&#6DD17AНюхач откопал реликвию: &f%item%"
+
+copper:
+  charged: "&#7CC7E8Громоотвод зарядился от молнии"
+  discharge: "&#7CC7E8Разряд меди: &f+опыт и рывок"
+
+campfire:
+  rest: "&#E6B450Тёплый привал &8| &7%effect%"
+  smoke: "&#6DD17AЦветной дым настроен"
+
+bell:
+  alert: "&#E06C75Тревога колокола! &7Обнаружено угроз: &f%count%"
+  bound: "&#7CC7E8Осколок привязан к колоколу &8(%x%, %y%, %z%)"
+  compass: "&#7CC7E8Дом: &f%arrow% %dist%м &8(%dir%)"
+
+decor:
+  invisible: "&#6DD17AРамка скрыта"
+  visible: "&7Рамка снова видна"
+  sign-copied: "&#7CC7E8Текст таблички скопирован"
+  sign-pasted: "&#6DD17AТекст вставлен"
+
+companions:
+  pet-care: "&#6DD17A%pet% &8| &c%hp%&7/%max% HP &8| &7хозяин: &f%owner%"
+  pet-protected: "&#E06C75Это твой питомец, урон отменён"
+
+forgotten:
+  parachute: "&#7CC7E8Парашют из мембраны активен"
+  bat-found: "&#7CC7E8Мышь указала путь: &f%target% &8(%dist%м)"
+  bat-empty: "&7Мышь не нашла ничего ценного рядом."
+
+ocean:
+  bottle: "&#7CC7E8Послание в бутылке! &7Проверь инвентарь."
+  nautilus-hint: "&#7CC7E8Шум моря: &f%arrow% %dist%м &8(%dir%)"
+  nautilus-none: "&7Океан слишком далеко."
+
+gui:
+  codex-title: "&#E6B450VanillaReload &8| &7Кодекс"
+  settings-title: "&#7CC7E8VanillaReload &8| &7Настройки"
+  bar-fill: "█"
+  bar-empty: "░"
