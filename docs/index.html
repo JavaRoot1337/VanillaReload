@@ -3,80 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VanillaReload - JavaRoot</title>
-  <meta name="description" content="Интерактивный справочник плагина VanillaReload с настоящими текстурами Minecraft и понятным описанием всех 12 модулей.">
+  <meta name="theme-color" content="#12100d">
+  <title>VanillaReload - 12 модулей для ванильного выживания</title>
+  <meta name="description" content="Интерактивный справочник плагина VanillaReload: живое превью подсказок над хотбаром, инвентарь на 12 модулей, конструктор config.yml и загрузка релизов с GitHub.">
   <link rel="icon" type="image/png" href="assets/tex/crafting_table_front.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261231">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261231i">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Перейти к содержимому</a>
+
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <img class="pix brand-tex" src="assets/tex/crafting_table_front.png" alt="" width="32" height="32">
-        <span class="brand-name">
-          <strong>VanillaReload</strong>
-          <small>by JavaRoot</small>
-        </span>
+      <a href="#top" class="brand" aria-label="VanillaReload - наверх">
+        <svg class="brand-mark" viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+          <rect x="2" y="2" width="16" height="16" fill="#463628"/>
+          <rect x="2" y="2" width="16" height="6" fill="#5fb841"/>
+          <rect x="2" y="2" width="16" height="2" fill="#82dc62"/>
+          <rect x="2" y="8" width="4" height="2" fill="#4e9e32"/>
+          <rect x="10" y="8" width="4" height="2" fill="#4e9e32"/>
+          <rect x="16" y="8" width="2" height="2" fill="#4e9e32"/>
+          <rect x="6" y="12" width="2" height="2" fill="#5c4735"/>
+          <rect x="12" y="14" width="2" height="2" fill="#36291e"/>
+        </svg>
+        <span class="brand-wordmark" translate="no">Vanilla<span>Reload</span></span>
       </a>
 
       <nav class="top-nav" aria-label="Разделы">
+        <a href="#hud-sim">В игре</a>
         <a href="#workbench">Инвентарь</a>
-        <a href="#all-modules">Все фишки</a>
-        <a href="#setup">Установка</a>
-        <a href="#commands">Команды</a>
+        <a href="#combos">Связки</a>
+        <a href="#all-modules">Все 12</a>
+        <a href="#commands">Консоль</a>
       </nav>
 
-      <a class="mc-btn mc-btn-grass btn-sm" href="https://github.com/JavaRoot1337/VanillaReload/releases/download/v1.0.0/VanillaReload-1.0.0.jar">Скачать JAR</a>
+      <div class="dl-split dl-split-sm" data-dl-widget>
+        <a class="mc-btn mc-btn-grass btn-sm dl-main js-dl-latest" href="https://github.com/JavaRoot1337/VanillaReload/releases/latest">Скачать</a>
+        <button type="button" class="mc-btn mc-btn-grass btn-sm dl-caret" aria-label="Выбрать версию" aria-expanded="false" aria-haspopup="menu">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+            <path d="M4 6l4 4 4-4"/>
+          </svg>
+        </button>
+        <div class="dl-menu dl-menu-right" role="menu" aria-hidden="true"></div>
+      </div>
     </div>
+    <div class="xp-rail" aria-hidden="true"><div class="xp-fill" id="xpFill"></div></div>
   </header>
 
-  <main class="page" id="top">
-    <section class="hero">
-      <div class="hero-emblem">
-        <img class="pix hero-icon" src="assets/tex/grass_block_side.png" alt="" width="56" height="56">
-      </div>
-      <h1 class="hero-title">VanillaReload</h1>
-      <p class="hero-lead">Большой набор механик для SMP, которые дают вторую жизнь забытым предметам и мобам. Всё работает на обычном клиенте без модов и ресурспаков.</p>
+  <main class="page" id="mainContent">
+    <span id="top" class="anchor-top" aria-hidden="true"></span>
+    <section class="hero-stage">
+      <div class="hero-copy">
+        <div class="name-tags" aria-label="Параметры плагина">
+          <span class="meta-chip" translate="no">
+            <img class="pix" src="assets/tex/name_tag.png" alt="" width="16" height="16">
+            <span>Paper / Folia 26.2</span>
+          </span>
+          <span class="meta-chip" translate="no">
+            <img class="pix" src="assets/tex/copper_ingot.png" alt="" width="16" height="16">
+            <span>Java 25+</span>
+          </span>
+          <span class="meta-chip">
+            <img class="pix" src="assets/tex/emerald.png" alt="" width="16" height="16">
+            <span>Без ресурспака</span>
+          </span>
+        </div>
 
-      <div class="name-tags" aria-label="Параметры плагина">
-        <div class="name-tag tag-tilt-l">
-          <span class="tag-hole" aria-hidden="true"></span>
-          <img class="pix tag-img" src="assets/tex/name_tag.png" alt="" width="18" height="18">
-          <span class="tag-text">Paper / Folia 26.2</span>
+        <h1 class="hero-title" translate="no">Vanilla<span>Reload</span></h1>
+        <p class="hero-lead">Двенадцать модулей для выживания, которые дают полезную роль забытым ванильным предметам. Работает на обычном клиенте: ставишь файл на сервер и играешь.</p>
+
+        <div class="hero-actions">
+          <div class="dl-split" data-dl-widget>
+            <a class="mc-btn mc-btn-grass dl-main js-dl-latest" href="https://github.com/JavaRoot1337/VanillaReload/releases/latest">Скачать</a>
+            <button type="button" class="mc-btn mc-btn-grass dl-caret" aria-label="Выбрать версию" aria-expanded="false" aria-haspopup="menu">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                <path d="M4 6l4 4 4-4"/>
+              </svg>
+            </button>
+            <div class="dl-menu" role="menu" aria-hidden="true"></div>
+          </div>
+          <a class="mc-btn mc-btn-stone" href="#workbench">Открыть инвентарь</a>
+          <a class="hero-gh-link" href="https://github.com/JavaRoot1337/VanillaReload" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <div class="name-tag tag-tilt-r">
-          <span class="tag-hole" aria-hidden="true"></span>
-          <img class="pix tag-img" src="assets/tex/copper_ingot.png" alt="" width="18" height="18">
-          <span class="tag-text">Java 25+</span>
-        </div>
-        <div class="name-tag tag-tilt-s">
-          <span class="tag-hole" aria-hidden="true"></span>
-          <img class="pix tag-img" src="assets/tex/emerald.png" alt="" width="18" height="18">
-          <span class="tag-text">Без ресурспака</span>
+
+        <div class="hero-stats">
+          <div>
+            <strong>12</strong>
+            <span>модулей</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>мелодий рога</span>
+          </div>
+          <div>
+            <strong translate="no">/vr</strong>
+            <span>меню в игре</span>
+          </div>
+          <div>
+            <strong>0</strong>
+            <span>модов на клиент</span>
+          </div>
         </div>
       </div>
 
-      <div class="hero-actions">
-        <a class="mc-btn mc-btn-grass" href="https://github.com/JavaRoot1337/VanillaReload/releases/download/v1.0.0/VanillaReload-1.0.0.jar">Скачать v1.0.0</a>
-        <a class="mc-btn mc-btn-stone" href="#workbench">Выбрать предмет</a>
-        <a class="mc-btn mc-btn-stone" href="https://github.com/JavaRoot1337/VanillaReload" target="_blank" rel="noopener">GitHub</a>
+      <div class="hero-atlas" aria-label="Быстрый переход по 12 модулям">
+        <div class="atlas-head">
+          <span>Быстрый выбор модуля</span>
+          <span class="atlas-count">12 слотов</span>
+        </div>
+        <div class="atlas-grid" id="heroAtlasGrid"></div>
+        <div class="atlas-caption" id="heroAtlasCaption">
+          <strong id="heroAtlasTitle">Подзорная труба</strong>
+          <span id="heroAtlasDesc">Сканер здоровья, метка для команды и эхо-радар через стену.</span>
+        </div>
       </div>
     </section>
 
-    <section class="workbench-wrap" id="workbench" aria-label="Интерактивный инвентарь модулей">
+    <div class="plank-divider" aria-hidden="true"></div>
+
+    <section class="section-block hud-section reveal" id="hud-sim">
+      <div class="block-heading centered-head">
+        <h2>Как это выглядит в игре</h2>
+        <p>Переключай сценарии - так выглядят подсказки над хотбаром во время выживания.</p>
+      </div>
+
+      <div class="hud-console">
+        <div class="hud-tabs" role="tablist" aria-label="Сценарии" id="hudTabs">
+          <span class="tab-indicator" id="hudIndicator" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true" class="hud-tab is-active" data-sim="spyglass">
+            <img class="pix" src="assets/tex/spyglass.png" alt="" width="20" height="20" loading="lazy">
+            <span>Труба и эхо</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="hud-tab" data-sim="horn">
+            <img class="pix" src="assets/tex/goat_horn.png" alt="" width="20" height="20" loading="lazy">
+            <span>Рог «Размышление»</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="hud-tab" data-sim="campfire">
+            <img class="pix" src="assets/tex/soul_campfire.png" alt="" width="20" height="20" loading="lazy">
+            <span>Костёр душ</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="hud-tab" data-sim="compass">
+            <img class="pix" src="assets/tex/amethyst_shard.png" alt="" width="20" height="20" loading="lazy">
+            <span>Компас дома</span>
+          </button>
+        </div>
+
+        <div class="hud-viewport" id="hudViewport">
+          <div class="hud-scene-bg" id="hudSceneBg"></div>
+          <div class="hud-burst-layer" id="hudBurstLayer" aria-hidden="true"></div>
+          <button type="button" class="hud-replay-btn" id="hudReplayBtn" aria-label="Повторить эффект сценария">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
+              <path d="M13 8a5 5 0 1 1-1.5-3.6L13 6"/>
+              <path d="M13 2.5V6H9.5"/>
+            </svg>
+            <span>Сыграть</span>
+          </button>
+          <div class="hud-center-badge" id="hudCenterBadge">
+            <img class="pix" id="hudSceneImg" src="assets/tex/spyglass.png" alt="" width="56" height="56" loading="lazy">
+          </div>
+          <div class="hud-actionbar" id="hudActionbar" aria-live="polite"></div>
+          <div class="hud-vitals" aria-hidden="true">
+            <div class="hud-hearts" id="hudHearts"></div>
+            <div class="hud-level" id="hudLevel">24</div>
+            <div class="hud-food" id="hudFood"></div>
+          </div>
+          <div class="hud-xp-bar" aria-hidden="true">
+            <div class="hud-xp-bar-fill" id="hudXpFill"></div>
+          </div>
+          <div class="hud-xp-mock" id="hudHotbar" aria-hidden="true"></div>
+        </div>
+        <p class="hud-caption" id="hudCaption"></p>
+      </div>
+    </section>
+
+    <section class="section-block workbench-wrap reveal" id="workbench" aria-label="Интерактивный инвентарь модулей">
       <div class="chest-frame">
         <div class="chest-top">
           <div class="chest-title">
-            <img class="pix" src="assets/tex/book.png" alt="" width="24" height="24">
-            <span>Кодекс плагина</span>
-            <span class="chest-hint">нажми на слот или листай стрелками ← →</span>
+            <img class="pix" src="assets/tex/crafting_table_front.png" alt="" width="22" height="22" loading="lazy">
+            <span>Инвентарь модулей</span>
+            <span class="chest-hint">клик по слоту или клавиши ← →</span>
           </div>
           <label class="search-box" for="searchInput">
             <span class="sr-only">Поиск по механикам</span>
-            <input id="searchInput" type="search" placeholder="Поиск: рог, кисть, эхо..." autocomplete="off">
+            <input id="searchInput" name="module-search" type="search" placeholder="Найти: рог, кисть, эхо…" autocomplete="off" spellcheck="false">
             <kbd>/</kbd>
           </label>
         </div>
@@ -87,9 +199,62 @@
       </div>
     </section>
 
-    <section class="section-block" id="all-modules">
+    <section class="section-block reveal" id="combos">
       <div class="block-heading">
-        <h2>Все 12 модулей одним списком</h2>
+        <div>
+          <h2>Связки предметов</h2>
+          <p class="head-sub">Механики работают вместе - нажми на карточку, чтобы открыть модуль.</p>
+        </div>
+      </div>
+      <div class="combo-bento">
+        <button type="button" class="combo-card combo-featured" data-open="spyglass">
+          <div class="combo-visual">
+            <span class="big-slot" data-item="spyglass"><img class="pix" src="assets/tex/spyglass.png" alt="" width="40" height="40" loading="lazy"></span>
+            <span class="combo-plus" aria-hidden="true">+</span>
+            <span class="big-slot" data-item="echo_shard"><img class="pix" src="assets/tex/echo_shard.png" alt="" width="40" height="40" loading="lazy"></span>
+          </div>
+          <div class="combo-body">
+            <span class="combo-kicker">Разведка в пещере</span>
+            <h3>Эхо-поиск под землёй</h3>
+            <p>Возьми осколок эха в левую руку, посмотри в трубу и нажми ЛКМ. Луч подсветит врагов впереди и подскажет, есть ли за стеной сундук или алмазная руда - а потом поставит метку союзникам.</p>
+          </div>
+        </button>
+        <button type="button" class="combo-card" data-open="copper_tech">
+          <div class="combo-mini-row">
+            <span class="mini-item-slot" data-item="copper_bulb_lit"><img class="pix" src="assets/tex/copper_bulb_lit.png" alt="" width="28" height="28" loading="lazy"></span>
+            <span class="combo-plus" aria-hidden="true">+</span>
+            <span class="mini-item-slot" data-item="amethyst_block"><img class="pix" src="assets/tex/amethyst_block.png" alt="" width="28" height="28" loading="lazy"></span>
+          </div>
+          <h3>База без фантомов</h3>
+          <p>Поставь горящую медную лампу рядом с аметистом - фантомы разлетаются в радиусе 20&nbsp;блоков.</p>
+        </button>
+        <button type="button" class="combo-card" data-open="brush">
+          <div class="combo-mini-row">
+            <span class="mini-item-slot" data-item="brush"><img class="pix" src="assets/tex/brush.png" alt="" width="28" height="28" loading="lazy"></span>
+            <span class="combo-plus" aria-hidden="true">+</span>
+            <span class="mini-item-slot" data-item="rabbit_foot"><img class="pix" src="assets/tex/rabbit_foot.png" alt="" width="28" height="28" loading="lazy"></span>
+          </div>
+          <h3>Удача археолога</h3>
+          <p>Держи кроличью лапку в левой руке при чистке треснувших кирпичей: +15% к редким находкам.</p>
+        </button>
+        <button type="button" class="combo-card" data-open="bells_amethyst">
+          <div class="combo-mini-row">
+            <span class="mini-item-slot" data-item="bell"><img class="pix" src="assets/tex/bell.png" alt="" width="28" height="28" loading="lazy"></span>
+            <span class="combo-plus" aria-hidden="true">+</span>
+            <span class="mini-item-slot" data-item="amethyst_shard"><img class="pix" src="assets/tex/amethyst_shard.png" alt="" width="28" height="28" loading="lazy"></span>
+          </div>
+          <h3>Дорога домой без /home</h3>
+          <p>Привяжи осколок аметиста к колоколу базы - клик в руке покажет стрелку и дистанцию.</p>
+        </button>
+      </div>
+    </section>
+
+    <section class="section-block reveal" id="all-modules">
+      <div class="block-heading">
+        <div>
+          <h2>Все 12 модулей списком</h2>
+          <p class="head-sub">Удобно пробежаться глазами или отфильтровать по задаче.</p>
+        </div>
         <div class="filter-row" aria-label="Фильтр категорий">
           <button type="button" class="tab-chip is-active" data-filter="all">Все</button>
           <button type="button" class="tab-chip" data-filter="scout">Разведка</button>
@@ -99,13 +264,13 @@
         </div>
       </div>
       <div class="manual-grid" id="manualGrid"></div>
-      <p class="empty-msg" id="emptyMsg" hidden>Ничего не нашлось. Попробуй другое слово: «пинг», «компас», «кисть», «фантом» или «рыбалка».</p>
+      <p class="empty-msg" id="emptyMsg" hidden>По этому запросу модули не нашлись. Попробуй «метка», «компас», «кисть», «фантом» или «рыбалка».</p>
     </section>
 
-    <section class="section-block" id="setup">
+    <section class="section-block reveal" id="setup">
       <div class="chest-frame setup-frame">
         <div class="chest-title">
-          <img class="pix" src="assets/tex/torch.png" alt="" width="24" height="24">
+          <img class="pix" src="assets/tex/emerald.png" alt="" width="20" height="20" loading="lazy">
           <span>Быстрая установка</span>
         </div>
         <div class="setup-grid">
@@ -113,20 +278,20 @@
             <span class="step-num">1</span>
             <div>
               <strong>Закинь JAR</strong>
-              <p>Положи <code>VanillaReload-1.0.0.jar</code> в папку <code>plugins</code> на сервере Paper или Folia <code>26.2</code>.</p>
+              <p>Положи скачанный файл плагина в папку <code translate="no">plugins</code> на сервере <span translate="no">Paper</span> или <span translate="no">Folia 26.2</span>.</p>
             </div>
           </div>
           <div class="setup-step">
             <span class="step-num">2</span>
             <div>
               <strong>Запусти сервер</strong>
-              <p>Сами создадутся <code>config.yml</code>, <code>message.yml</code> и локальная база <code>vanillareload.db</code>.</p>
+              <p>Сами создадутся <code translate="no">config.yml</code>, <code translate="no">message.yml</code> и локальная база <code translate="no">vanillareload.db</code>.</p>
             </div>
           </div>
           <div class="setup-step">
             <span class="step-num">3</span>
             <div>
-              <strong>Напиши /vr</strong>
+              <strong>Напиши <span translate="no">/vr</span></strong>
               <p>Откроется игровое меню со всеми 12 модулями, карточками и личными переключателями.</p>
             </div>
           </div>
@@ -134,87 +299,140 @@
             <span class="step-num">4</span>
             <div>
               <strong>Подкрути баланс</strong>
-              <p>Любой модуль отключается кнопкой в меню или строкой <code>modules.&lt;id&gt;: false</code>. Есть поддержка MySQL.</p>
+              <p>Отключай модули кнопкой в меню или собери свой <code translate="no">config.yml</code> ниже. Есть <span translate="no">SQLite</span> и <span translate="no">MySQL</span>.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section-block" id="commands">
+    <section class="section-block reveal" id="commands">
       <div class="chest-frame cmd-frame">
-        <div class="chest-title">
-          <img class="pix" src="assets/tex/command_block_front.png" alt="" width="26" height="26">
-          <span>Команды и права</span>
+        <div class="cmd-head">
+          <div class="chest-title">
+            <img class="pix" src="assets/tex/command_block_front.png" alt="" width="24" height="24" loading="lazy">
+            <span>Консоль администратора</span>
+          </div>
+          <div class="console-tabs" role="tablist" id="consoleTabs">
+            <span class="tab-indicator" id="consoleIndicator" aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" class="con-tab is-active" data-con="cmds">Команды</button>
+            <button type="button" role="tab" aria-selected="false" class="con-tab" data-con="cfg" translate="no">config.yml</button>
+            <button type="button" role="tab" aria-selected="false" class="con-tab" data-con="papi" translate="no">PlaceholderAPI</button>
+          </div>
         </div>
-        <div class="table-scroll">
-          <table class="cmd-table">
-            <thead>
-              <tr>
-                <th>Команда</th>
-                <th>Право</th>
-                <th>Что делает</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>/vr</code></td>
-                <td><code>vanillareload.use</code></td>
-                <td>Открывает главный кодекс модулей (алиас <code>/vanillareload</code>).</td>
-                <td><button type="button" class="copy-btn" data-copy="/vr">Копировать</button></td>
-              </tr>
-              <tr>
-                <td><code>/vr settings</code></td>
-                <td><code>vanillareload.use</code></td>
-                <td>Личные настройки: actionbar, звуки и чужие 3D-пинги.</td>
-                <td><button type="button" class="copy-btn" data-copy="/vr settings">Копировать</button></td>
-              </tr>
-              <tr>
-                <td><code>/vr toggle actionbar</code></td>
-                <td><code>vanillareload.use</code></td>
-                <td>Быстрый тумблер (также <code>sounds</code> и <code>pings</code>).</td>
-                <td><button type="button" class="copy-btn" data-copy="/vr toggle actionbar">Копировать</button></td>
-              </tr>
-              <tr>
-                <td><code>/vr module spyglass</code></td>
-                <td><code>vanillareload.admin</code></td>
-                <td>Включает или выключает выбранный модуль без рестарта.</td>
-                <td><button type="button" class="copy-btn" data-copy="/vr module spyglass">Копировать</button></td>
-              </tr>
-              <tr>
-                <td><code>/vr reload</code></td>
-                <td><code>vanillareload.admin</code></td>
-                <td>Перечитывает <code>config.yml</code> и <code>message.yml</code> с авто-миграцией.</td>
-                <td><button type="button" class="copy-btn" data-copy="/vr reload">Копировать</button></td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div class="con-panel" id="con-cmds" role="tabpanel">
+          <div class="table-scroll">
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>Команда</th>
+                  <th>Право</th>
+                  <th>Что делает</th>
+                  <th><span class="sr-only">Копировать</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code translate="no">/vr</code></td>
+                  <td><code translate="no">vanillareload.use</code></td>
+                  <td>Открывает главное меню модулей (также <code translate="no">/vanillareload</code>).</td>
+                  <td><button type="button" class="copy-btn" data-copy="/vr">Копировать</button></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">/vr settings</code></td>
+                  <td><code translate="no">vanillareload.use</code></td>
+                  <td>Личные настройки: подсказки над хотбаром, звуки и чужие метки.</td>
+                  <td><button type="button" class="copy-btn" data-copy="/vr settings">Копировать</button></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">/vr toggle actionbar</code></td>
+                  <td><code translate="no">vanillareload.use</code></td>
+                  <td>Быстрый переключатель (также <code translate="no">sounds</code> и <code translate="no">pings</code>).</td>
+                  <td><button type="button" class="copy-btn" data-copy="/vr toggle actionbar">Копировать</button></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">/vr module spyglass</code></td>
+                  <td><code translate="no">vanillareload.admin</code></td>
+                  <td>Включает или выключает выбранный модуль без рестарта.</td>
+                  <td><button type="button" class="copy-btn" data-copy="/vr module spyglass">Копировать</button></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">/vr reload</code></td>
+                  <td><code translate="no">vanillareload.admin</code></td>
+                  <td>Перечитывает <code translate="no">config.yml</code> и <code translate="no">message.yml</code> с авто-миграцией.</td>
+                  <td><button type="button" class="copy-btn" data-copy="/vr reload">Копировать</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <p class="papi-line">PlaceholderAPI: <code>%vanillareload_modules_enabled%</code> и <code>%vanillareload_module_&lt;id&gt;%</code></p>
+
+        <div class="con-panel" id="con-cfg" role="tabpanel" hidden>
+          <div class="cfg-builder-head">
+            <span class="cfg-builder-hint">Отмечай нужные модули - готовый фрагмент <code translate="no">config.yml</code> соберётся ниже</span>
+            <div class="cfg-builder-actions">
+              <span class="cfg-count" id="cfgCount">12 / 12</span>
+              <button type="button" class="cfg-reset-btn" id="cfgResetBtn">Включить все</button>
+            </div>
+          </div>
+          <div class="cfg-toggles" id="cfgToggles"></div>
+          <div class="code-window">
+            <button type="button" class="copy-btn code-copy" id="cfgCopyBtn" data-copy="">Копировать</button>
+            <pre><code id="cfgCodeBlock" translate="no"></code></pre>
+          </div>
+        </div>
+
+        <div class="con-panel" id="con-papi" role="tabpanel" hidden>
+          <div class="table-scroll">
+            <table class="cmd-table">
+              <thead>
+                <tr>
+                  <th>Плейсхолдер</th>
+                  <th>Что возвращает</th>
+                  <th><span class="sr-only">Копировать</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code translate="no">%vanillareload_modules_enabled%</code></td>
+                  <td>Количество включённых модулей на сервере (например <code>12</code>).</td>
+                  <td><button type="button" class="copy-btn" data-copy="%vanillareload_modules_enabled%">Копировать</button></td>
+                </tr>
+                <tr>
+                  <td><code translate="no">%vanillareload_module_&lt;id&gt;%</code></td>
+                  <td>Состояние конкретного модуля: <code translate="no">on</code> или <code translate="no">off</code>.</td>
+                  <td><button type="button" class="copy-btn" data-copy="%vanillareload_module_spyglass%">Копировать</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer class="footer">
       <div class="grass-ribbon" aria-hidden="true"></div>
       <div class="footer-row">
-        <span>JavaRoot - VanillaReload 1.0.0</span>
+        <span translate="no">VanillaReload</span>
         <div class="footer-links">
-          <a href="https://github.com/JavaRoot1337/VanillaReload/releases/tag/v1.0.0" target="_blank" rel="noopener">Релиз v1.0.0</a>
+          <a href="https://github.com/JavaRoot1337/VanillaReload/releases" target="_blank" rel="noopener">Релизы</a>
           <a href="https://github.com/JavaRoot1337/VanillaReload" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </footer>
   </main>
 
+  <div class="item-tooltip" id="itemTooltip" role="tooltip" aria-hidden="true"></div>
+
   <div class="toast" id="toast" role="status" aria-live="polite">
-    <img class="pix toast-tex" src="assets/tex/emerald.png" alt="" width="28" height="28">
+    <img class="pix" src="assets/tex/emerald.png" alt="" width="24" height="24">
     <div>
-      <strong>Скопировано</strong>
+      <strong id="toastTitle">Скопировано</strong>
       <span id="toastCmd">/vr</span>
     </div>
   </div>
 
-  <script src="app.js?v=20261231"></script>
+  <script src="app.js?v=20261231i"></script>
 </body>
 </html>
